@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayri | R.writes</title>
+
+<style>
+body{
+    margin:0;
+    background:#0a0a0c;
+    color:#e0e0e0;
+    font-family: serif;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* LEFT SIDEBAR */
+.sidebar{
+    width:30%;
+    background:#111114;
+    padding:30px;
+    border-right:1px solid #222;
+    overflow-y:auto;
+}
+
+.sidebar h2{
+    color:#d4af37;
+}
+
+.shayri-item{
+    padding:12px;
+    cursor:pointer;
+    border-bottom:1px solid #222;
+}
+
+.shayri-item:hover{
+    background:#1a1a1f;
+    color:#d4af37;
+}
+
+/* RIGHT CONTENT */
+.content{
+    width:70%;
+    padding:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.text{
+    font-size:1.4rem;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* BACK BUTTON */
+.back{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    color:#d4af37;
+    text-decoration:none;
+}
+
+/* MOBILE */
+
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        border-right:none;
+        border-bottom:1px solid #222;
+    }
+
+    .content{
+        width:100%;
+        height:auto;
+        display:block; /* 👈 important */
+        padding:20px;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="sidebar">
+    <h2>Shayri</h2>
+    <div id="shayriList"></div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="content">
+    <div class="text" id="shayriText"></div>
+</div>
+
+</div>
+
+<a href="index.html" class="back">← Back</a>
+
+<script>
+
+/* 🔥 ONLY EDIT THIS PART */
+const shayri = [
+
+{
+    text:`तेरे प्यार पर लानत <br>
+मेरे किए इंतजार पर लानत <br>
+लिखे जो लफ़्ज़ तेरी मोहब्बत में <br>
+उन लफ्ज़ों पर लानत <br>
+जो उम्मीद थी तेरे आने की <br>
+उस उम्मीद पर लानत <br>
+मांगी थी जो दुआएं सजदे में <br>
+मेरी उन दुआओं पर लानत<br><br>
+
+
+गर जो हो गुफ्तगू फिर कभी ....... <br>
+तो खुदा की कसम , <br>
+मेरी आवाज़ पर लानत ।`
+},
+
+{
+    text:`जब बात मेरे ज़ख्मों की आई तो , <br>
+आंखे गद्दार और होठ <br>
+वफादार बन गए ।<br>
+    `
+},
+
+
+{
+    text:`मेरे हाथों को थाम कर <br>
+मेरी हर बात मान कर <br>
+तुम क्या बताना चाहते हो ? <br>
+मोहब्बत लफ्ज़ों में बयां नहीं कर सकते , <br>
+इसलिए , <br>
+हर उम्मीद पूरी कर के जताना चाहते हो ?<br>
+    `
+},
+
+
+
+{
+text: `
+तुम मोहब्बत करो ,<br>
+उसके लिए एक मुलाक़ात काफी हैं।<br>
+
+मै नफ़रत करूं ,<br>
+तुम्हारे कड़वे अल्फाज़ काफी हैं ।<br>
+
+सोचा न था ,<br>
+राह ए मोहब्बत ----<br>
+इस मोड़ पर आकर ख़त्म होगी<br>
+
+तुम बात करने को तरसो ,<br><br>
+
+और ,<br><br>
+
+
+मेरा नज़रंदाज़ करना काफी है ।।🥀<br>
+`
+},
+
+{
+text: `
+तुम हां कहो तो मान जाऊं  ,<br>
+ना कहो तो चली जाऊं ,<br>
+कोई मज़ाक है क्या ?<br>
+
+तुम कोशिश भी न करो  ,<br>
+और मै आसानी से मिल जाऊं ....<br>
+इतने ख़ास हो क्या ?🥀<br>
+`
+},
+
+{
+text: `
+मोहबब्त में <br>
+
+औरत की जुल्फें काफ़ी हैं <br>
+मर्द को घायल करने के लिए ,<br>
+और <br>
+मर्द की आवाज काफ़ी है<br>
+औरत को कायल करने के लिए 🥀<br>
+`
+},
+
+{
+text: `
+अधूरी मोहब्बत का भी अलग ही मज़ा है,<br>
+ना मुकम्मल, ना ख़त्म... बस यादों में जिंदा।<br>
+`
+},
+
+{
+text: `ग़लती कर के मिले,<br>
+ज़ख्म कैसे हैं ? <br>
+जिस जनाब की फ़िक्र करती हो ,<br>
+वो जनाब कैसे हैं ? <br>
+तुम्हारा गुस्सा तुम्हारे सिवा कोई नहीं संभाल सकता ,<br>
+जिससे उम्मीद की थी तुमने ,<br>
+उनके हाल कैसे हैं ? <br>
+वो खुश हैं या , <br>
+तुमसे परेशान होकर , <br>
+बेहाल बैठे हैं ?🥀<br>
+
+`
+},
+
+{
+text: `अगर मुझे बतानी पड़े , <br>
+अपनी नाराज़गी की वजह , <br>
+तो उसे मेरी फिक्र कहा ? <br>
+गलती किसी की हो लेकिन <br>
+मुझे खुद को ही समझाना पड़े , <br>
+तो मोहब्बत में नरमी कहा ?<br>
+मैं ही क्यूं समझूं सबकी परेशानी और हालात , <br>
+वो मुझे रोता छोड़ चला जाए , <br>
+तो उसे मेरे आंसुओं की परवाह कहा ?<br>
+
+`
+},
+
+
+// {
+// text: `
+
+// `
+// },
+
+
+// {
+// text: `
+
+// `
+// },
+
+
+// {
+// text: `
+
+// `
+// },
+
+// {
+// text: `
+
+// `
+// },
+
+/* 👇 COPY THIS FOR NEW SHAYRI */
+/*
+{
+text: `
+Write your shayri here...
+`
+},
+*/
+
+];
+
+
+/* AUTO SYSTEM */
+const list = document.getElementById("shayriList");
+const text = document.getElementById("shayriText");
+
+shayri.forEach((item, index)=>{
+    const div = document.createElement("div");
+    div.className = "shayri-item";
+    div.innerText = "Shayri " + (index + 1);
+
+   div.onclick = () => {
+    text.innerHTML = item.text;
+
+    // smooth scroll (mobile experience)
+    document.querySelector(".content").scrollIntoView({
+        behavior: "smooth"
+    });
+};
+
+    list.appendChild(div);
+});
+
+/* Show first by default */
+if(shayri.length > 0){
+    text.innerHTML = shayri[0].text;
+}
+
+</script>
+
+</body>
+</html>

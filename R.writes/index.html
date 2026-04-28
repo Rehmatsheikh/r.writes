@@ -1,0 +1,515 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.writes | poetry world</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-bg: #0a0a0c;
+            --secondary-bg: #111114;
+            --accent-gold: #d4af37;
+            --text-silver: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-silver);
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Header / Nav --- */
+        nav {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(10,10,12,0.9), transparent);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+            font-style: italic;
+        }
+
+        .nav-links a {
+            color: var(--text-silver);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- Animations --- */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #1a1a1f 0%, #0a0a0c 70%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: revealUp 1.2s ease forwards;
+        }
+
+        .hero p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 200;
+            letter-spacing: 8px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        /* --- Section Styling --- */
+        section { padding: 100px 10%; }
+        .section-tag { color: var(--accent-gold); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 4px; display: block; margin-bottom: 1rem; text-align: center; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 4rem; font-style: italic; }
+
+        /* --- Books Section (KDP Layout) --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .book-card {
+            background: var(--secondary-bg);
+            padding: 20px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .book-cover {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background: #1a1a1f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .book-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Amazon KDP Button Overlay */
+        .kdp-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .book-card:hover .kdp-overlay { opacity: 1; }
+
+        .btn-amazon {
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .btn-amazon:hover { background: var(--accent-gold); color: black; }
+
+        /* --- Poetry & Shayri Feed --- */
+        .verse-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .verse-card {
+            background: var(--secondary-bg);
+            padding: 50px;
+            margin-bottom: 40px;
+            border-left: 2px solid #222;
+            transition: var(--transition);
+        }
+
+        .verse-card:hover {
+            border-left: 2px solid var(--accent-gold);
+            background: #16161b;
+            padding-left: 60px;
+        }
+
+        .verse-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: var(--text-silver);
+        }
+
+        .verse-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 10%;
+            text-align: center;
+            border-top: 1px solid #222;
+            background: var(--secondary-bg);
+        }
+
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 2rem; }
+
+
+
+
+        /* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px){
+
+    /* NAV */
+    nav{
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 1.5rem 5%;
+    }
+
+    .nav-links{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a{
+        margin: 10px;
+        font-size: 0.7rem;
+    }
+
+    /* HERO */
+    .hero{
+        padding: 0 5%;
+    }
+
+    .hero p{
+        letter-spacing: 4px;
+        font-size: 0.7rem;
+    }
+
+    /* SECTIONS */
+    section{
+        padding: 80px 5%;
+    }
+
+    .section-title{
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    /* BOOKS */
+    .books-grid{
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* VERSE */
+    .verse-card{
+        padding: 30px 20px;
+    }
+
+    .verse-card:hover{
+        padding-left: 30px;
+    }
+
+    .verse-content{
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer{
+        padding: 60px 5%;
+    }
+
+    .footer-logo{
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ===== SMALL DEVICES (VERY SMALL PHONES) ===== */
+
+@media (max-width: 480px){
+
+    .hero h1{
+        font-size: 2.2rem;
+    }
+
+    .section-title{
+        font-size: 1.6rem;
+    }
+
+    .verse-content{
+        font-size: 1rem;
+    }
+
+    .nav-links a{
+        font-size: 0.65rem;
+    }
+
+}
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">R.writes</div>
+        <!-- <div class="nav-links">
+            <a href="#books">Library</a>
+            <a href="#poetry">Poetry</a>
+            <a href="#shayri">Shayri</a>
+            <a href="#contact">Contact</a>
+        </div> -->
+        <div class="nav-links">
+   
+    <a href="#hindipoetry">Urdu & hindi Poetry</a>
+    <a href="#shayri">Shayri</a>
+     <a href="#poetry">English</a>
+    <a href="#books">BOOKS</a>
+    <a href="#contact">Contact</a>
+</div>
+    </nav>
+
+    <header class="hero">
+        <p>Official Literary Space</p>
+        <h1>Ink that breathes, <br> Soul that speaks.</h1>
+        <div style="width: 60px; height: 1px; background: var(--accent-gold); margin-top: 30px;"></div>
+    </header>
+
+    <!-- <section id="books">
+        <span class="section-tag">The Collection</span>
+        <h2 class="section-title">Published Works</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-cover">
+                    <span style="color:#333">Book Cover Image</span> 
+                    <div class="kdp-overlay">
+                        <a href="#" class="btn-amazon">BUY ON AMAZON KDP</a>
+                    </div>
+                </div>
+                <div class="verse-title">Title of Your First Book</div>
+                <p style="color:var(--text-dim); font-size: 0.9rem;">Coming Soon to KDP</p>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">
+                    <span style="color:#333">Book Cover Image</span>
+                    <div class="kdp-overlay">
+                        <a href="#" class="btn-amazon">BUY ON AMAZON KDP</a>
+                    </div>
+                </div>
+                <div class="verse-title">Title of Your Second Book</div>
+                <p style="color:var(--text-dim); font-size: 0.9rem;">In Progress</p>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- <section id="poetry" style="background-color: var(--secondary-bg);">
+        <span class="section-tag">Verses</span>
+        <h2 class="section-title">English Poetry</h2>
+        <div class="verse-container">
+            <div class="verse-card">
+                <div class="verse-title">The Silence of the Pen</div>
+                <div class="verse-content">
+                    "Sometimes the words we never spoke<br>
+                    Become the loudest echoes of the night,<br>
+                    Like paper birds that never broke<br>
+                    Into their intended flight."
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+           <section id="hindipoetry" style="background-color: var(--primary-bg);">
+    <span class="section-tag">Alfaaz-e-Dil</span>
+    <h2 class="section-title">urdu & hindi Poetry</h2>
+    <div class="verse-container">
+
+        <div class="verse-card">
+            <a href="hindipoetry.html" class="btn-amazon" style="display:block; width:max-content; margin:40px auto;">
+    View All Hindi / Urdu Poetry
+</a>
+            <div class="verse-title">MAN in LOVE </div>
+            <div class="verse-content">
+                तुम जिंदगी से तो चली गईं ,<br>
+ये बताओ दिल से कैसे निकाल दूं ? <br>
+मुझे तन्हा इस हाल में छोड़ गईं , <br>
+ये बताओ ख़यालो से कैसे निकाल दूं ? <br><br>
+
+इस ना समझ दिल को , <br>
+आज भी याद आती है , <br>
+अब ये बताओ ........ <br>
+इस याद को सीने से कैसे निकाल दूं ? <br><br>
+
+मै तो आज भी , <br>
+मोहब्बत करता हूं तुमसे , <br>
+मेरी किस्मत में क्यूं नहीं थी तुम , <br>
+हर घड़ी ये सवाल करता दूं खुदसे ...<br><br>
+
+अब बताओ मुझे , <br>
+इस सवाल को कैसे दफना दूं ? <br><br>
+
+सच्ची मोहब्बत की है तुमसे , <br>
+फिर इस मोहब्बत को कैसे भुला  दूं ? <br><br>
+
+रूह तो तुम ले गई हो ,<br>
+अब बताओ ........... <br>
+इस जिस्म को और क्या सज़ा दूं ?<br><br>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+    <section id="shayri">
+        <span class="section-tag">Alfaaz</span>
+        <h2 class="section-title">Urdu & Hindi Shayri</h2>
+        <div class="verse-container">
+            <div class="verse-card">
+                <a href="shayri.html" class="btn-amazon" style="display:block; width:max-content; margin:40px auto;">
+    View All Shayri
+</a>
+                <div class="verse-title">इश्क़-ए-क़लम</div>
+                <div class="verse-content">
+                    "तुम हां कहो तो मान जाऊं  ,<br>
+ना कहो तो चली जाऊं ,<br>
+कोई मज़ाक है क्या ?<br>
+
+तुम कोशिश भी न करो  ,<br>
+और मै आसानी से मिल जाऊं ....<br>
+इतने ख़ास हो क्या ?"🥀<br>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="poetry" style="background-color: var(--secondary-bg);">
+        <span class="section-tag">Verses</span>
+        <h2 class="section-title">English Poetry</h2>
+        <div class="verse-container">
+            <div class="verse-card">
+                <a href="poetry.html" class="btn-amazon" style="display:block; width:max-content; margin:40px auto;">
+    View All Poetry
+</a>
+                <div class="verse-title">The Silence of the Pen</div>
+                <div class="verse-content">
+                    "Sometimes the words we never spoke<br>
+                    Become the loudest echoes of the night,<br>
+                    Like paper birds that never broke<br>
+                    Into their intended flight."
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="books">
+        <span class="section-tag">The Collection</span>
+        <h2 class="section-title">Published Works</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="images/ChatGPT Image Apr 27, 2026, 03_37_13 PM.png" alt="Book Cover">
+                    <div class="kdp-overlay">
+                        <a href="#" class="btn-amazon">BUY ON AMAZON KDP</a>
+                    </div>
+                </div>
+                <div class="verse-title">इश्क़ का जनाज़ा</div>
+                <p style="color:var(--text-dim); font-size: 0.9rem;">Coming Soon to KDP</p>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">
+                   <img src="images/ChatGPT Image Apr 27, 2026, 03_43_02 PM.png" alt="Book Cover">
+                    <div class="kdp-overlay">
+                        <a href="#" class="btn-amazon">BUY ON AMAZON KDP</a>
+                    </div>
+                </div>
+                <div class="verse-title">सज्दा-ए-दर्द</div>
+                <p style="color:var(--text-dim); font-size: 0.9rem;">In Progress</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-logo italic">R.writes</div>
+        <p style="letter-spacing: 2px; font-size: 0.8rem; color: var(--text-dim);">For collaborations & book signings</p>
+        <a href="mailto:r.writesofficial@gmail.com" style="color: var(--accent-gold); text-decoration: none; font-size: 1.5rem; display: block; margin-top: 20px;">r.writesofficial@gmail..com</a>
+    </footer>
+
+</body>
+</html> 
+
+
+
+
+
